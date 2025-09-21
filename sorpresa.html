@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Flores Amarillas 🌼</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: radial-gradient(circle at center, #0b0b20, #000);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow: hidden;
+      font-family: 'Arial', sans-serif;
+      padding-top: 60px;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: #fff94c;
+      text-shadow: 0 0 15px #fffd7a, 0 0 30px #fffd7a;
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .flowers {
+      position: relative;
+      width: 80vw;
+      max-width: 500px;
+      height: 50vh;
+      margin-bottom: 50px;
+    }
+
+    .flower {
+      position: absolute;
+      opacity: 0;
+      transform: scale(0);
+      transition: all 1s ease;
+      animation: sway 5s ease-in-out infinite, float 6s ease-in-out infinite;
+    }
+
+    .flower.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* Movimiento de rotación ligera */
+    @keyframes sway {
+      0%   { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+      50%  { transform: translate(-50%, -50%) rotate(3deg) scale(1.05); }
+      100% { transform: translate(-50%, -50%) rotate(-3deg) scale(1); }
+    }
+
+    /* Movimiento de flotación vertical y horizontal */
+    @keyframes float {
+      0%   { transform: translate(-50%, -50%) translate(0px, 0px) scale(1); }
+      25%  { transform: translate(-50%, -50%) translate(5px, -5px) scale(1.02); }
+      50%  { transform: translate(-50%, -50%) translate(0px, 5px) scale(1); }
+      75%  { transform: translate(-50%, -50%) translate(-5px, -5px) scale(1.02); }
+      100% { transform: translate(-50%, -50%) translate(0px, 0px) scale(1); }
+    }
+
+    .love-text {
+      font-size: 2.5rem;
+      color: #ff6b6b;
+      text-shadow: 0 0 15px #ff9a9a, 0 0 30px #ff6b6b;
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    @media (max-width: 600px) {
+      h1 {
+        font-size: 2rem;
+        margin-bottom: 30px;
+      }
+      .flowers {
+        width: 90vw;
+        height: 40vh;
+      }
+      .flower dotlottie-wc {
+        width: 120px !important;
+        height: 120px !important;
+      }
+      .love-text {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>Flores para ti 🌼</h1>
+  <div class="flowers" id="flowers"></div>
+  <div class="love-text">Te amo ❤️</div>
+
+  <script src="https://unpkg.com/@lottiefiles/dotlottie-wc@0.8.1/dist/dotlottie-wc.js" type="module"></script>
+
+  <script>
+    const container = document.getElementById("flowers");
+    const total = 8; // un poco más para efecto “cúmulo”
+
+    for (let i = 0; i < total; i++) {
+      const flowerDiv = document.createElement("div");
+      flowerDiv.classList.add("flower");
+
+      // Flores más juntas: offsets menores para mantenerlas cerca del centro
+      const offsetX = Math.random() * 150 - 75;
+      const offsetY = Math.random() * 150 - 75;
+      flowerDiv.style.left = `calc(50% + ${offsetX}px)`;
+      flowerDiv.style.top = `calc(50% + ${offsetY}px)`;
+      flowerDiv.style.transform = `translate(-50%, -50%) scale(0)`;
+
+      flowerDiv.innerHTML = `
+        <dotlottie-wc 
+          src="https://lottie.host/7818e73c-ad72-489a-9737-e0ee2336ea51/RYoMwjH0Zv.lottie" 
+          style="width: 200px; height: 200px" 
+          autoplay loop>
+        </dotlottie-wc>
+      `;
+
+      container.appendChild(flowerDiv);
+
+      setTimeout(() => {
+        flowerDiv.classList.add("show");
+      }, i * 700); // animación escalonada
+    }
+  </script>
+</body>
+</html>
